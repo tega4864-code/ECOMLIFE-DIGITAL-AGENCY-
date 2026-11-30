@@ -1319,3 +1319,11 @@ footer{padding-bottom:28px}
 .btn:active,.btn-ar:active,.fab-b:active{scale:.97!important;animation:none}
 .nav .btn.p:hover{background:transparent!important}
 @media (prefers-reduced-motion:reduce){.btn:hover,.btn-ar:hover,.fab-b:hover{animation:none}}
+
+/* founder portrait (cut-out) */
+.hd-por picture,.fo8-ph picture,.founder-ph picture{display:contents}
+.fo8-ph.has-photo{border-style:solid;border-color:var(--line);place-items:end center}
+.fo8-ph.has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.founder-ph img{object-fit:cover;object-position:top center;filter:none!important}
+.founder-ph::after{content:none}
+.ah-photo .nbadge{left:16px}
