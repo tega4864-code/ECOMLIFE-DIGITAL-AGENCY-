@@ -25,3 +25,9 @@ Replace them with your own photos before launch where possible.
 Platform logos: Simple Icons (https://simpleicons.org), CC0. Brand names and logos belong to their owners and are shown only to say which platforms we work with.
 
 Hero store mock-up and before/after screens: built in HTML and CSS for this site.
+
+Homepage hero ring and "Selected projects" (added Nov 2026): these reuse photos already in this folder
+(work-1 to work-6, blog-2), which came from the Unsplash links above under the Unsplash License.
+The projects and brand names (Lumé Skin, Northline Goods, Ember Roast, Hearth & Clay, Signal Audio, Volt Cases)
+are placeholders. The type, colour, order and checkout cards in the hero ring are built in HTML and CSS.
+No images were taken from Behance, Dribbble or other designers' portfolios.

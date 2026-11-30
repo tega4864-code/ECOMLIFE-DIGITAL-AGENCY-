@@ -78,3 +78,31 @@ const set=o=>{p.hidden=!o;b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',e=>{e.stopPropagation();set(p.hidden)});
 document.addEventListener('click',e=>{if(!p.hidden&&!e.target.closest('#fab'))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!p.hidden){set(false);b.focus()}})})();
+/* hero ring: spins on its own, slows when you hover a card, drag to spin, camera follows the pointer */
+(()=>{const h=document.querySelector('.orb'),s=h&&h.querySelector('.orb-stage'),ring=h&&h.querySelector('.orb-ring');if(!ring)return;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;h.classList.add('js');
+let a=-18,v=0,auto=RM?0:-7.5,hover=false,drag=null,moved=0,last=performance.now(),run=true;
+const set=()=>{ring.style.transform=`rotateY(${a}deg)`};set();
+ring.addEventListener('pointerover',e=>{if(e.target.closest('.orb-c'))hover=true});
+ring.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.orb-c'))hover=false});
+s.addEventListener('pointerdown',e=>{drag={x:e.clientX,t:performance.now()};moved=0;v=0});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,now=performance.now();if(Math.abs(dx)>0||moved){moved+=Math.abs(dx);if(moved>4)s.classList.add('drag')}
+  a+=dx*.3;v=dx*.3/Math.max(1,now-drag.t)*1000;drag.x=e.clientX;drag.t=now;set()});
+addEventListener('pointerup',()=>{drag=null;s.classList.remove('drag')});
+ring.addEventListener('click',e=>{if(moved>6){e.preventDefault();moved=0}},true);
+const tick=t=>{const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!drag){const base=hover?0:auto;v+=(base-v)*Math.min(1,dt*(hover?6:1.6));a+=v*dt;set()}
+  if(run)requestAnimationFrame(tick)};
+if(!RM)requestAnimationFrame(tick);
+new IntersectionObserver(es=>{const vis=es[0].isIntersecting;if(vis&&!run&&!RM){run=true;last=performance.now();requestAnimationFrame(tick)}run=vis}).observe(h);
+if(RM||!matchMedia('(pointer:fine)').matches)return;let r=0;
+h.addEventListener('pointermove',e=>{if(r)return;r=requestAnimationFrame(()=>{r=0;const b=h.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;s.style.perspectiveOrigin=`${50+x*14}% ${-45+y*16}%`})});
+h.addEventListener('pointerleave',()=>{s.style.perspectiveOrigin='';hover=false})})();
+/* project cards: tilt toward the pointer, glare and a "View project" tag that follows it */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.pj').forEach(c=>{const w=c.querySelector('.pj-win'),site=c.querySelector('.pj-site');
+  c.addEventListener('pointermove',e=>{const b=w.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+    if(!RM){c.classList.add('tilt');w.style.setProperty('--ty',((x-.5)*8).toFixed(2)+'deg');w.style.setProperty('--tx',((.5-y)*6).toFixed(2)+'deg')}
+    w.style.setProperty('--mx',(x*100).toFixed(1)+'%');w.style.setProperty('--my',(y*100).toFixed(1)+'%');
+    const sb=site.getBoundingClientRect();site.style.setProperty('--cx',(e.clientX-sb.left)+'px');site.style.setProperty('--cy',(e.clientY-sb.top)+'px')});
+  c.addEventListener('pointerleave',()=>{c.classList.remove('tilt');w.style.removeProperty('--tx');w.style.removeProperty('--ty')})})})();
