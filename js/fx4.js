@@ -31,3 +31,8 @@ if(!rm&&'IntersectionObserver' in window){
   items.forEach(el=>io.observe(el));
 }
 })();
+/* hero live feed: new orders come in on a loop */
+(()=>{const f=document.querySelector('.hl-feed');if(!f||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const D=[["#p-jar","New order · Lumé Skin","Night cream · £26.00"],["#p-jacket","Sold on Vinted · Thrift & Co.","Denim jacket · £38.00"],["#p-head","New order · Signal Audio","Studio headphones · £129.00"],["#p-vase","Sold on Depop · Rewind Vintage","Studio vase · £32.00"],["#p-bottle","New order · Lumé Skin","Glow serum · £32.00"],["#p-watch","Sold on eBay · Second Hour","Steel diver watch · £185.00"],["#p-pouch","Subscription renewed","Ember Roast · £18.00"]];
+let i=0;setInterval(()=>{if(document.hidden)return;const d=D[i++%D.length];const t=f.firstElementChild.cloneNode(true);t.querySelector('use').setAttribute('href',d[0]);t.querySelector('b').textContent=d[1];t.querySelector('small').textContent=d[2];t.querySelector('em').textContent='now';
+[...f.children].forEach((c,k)=>{const e=c.querySelector('em');if(e)e.textContent=['1m','3m','6m'][k]||'9m'});t.classList.add('new');f.prepend(t);while(f.children.length>3)f.lastElementChild.remove()},3200)})();
