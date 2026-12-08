@@ -36,3 +36,8 @@ if(!rm&&'IntersectionObserver' in window){
 const D=[["#p-jar","New order · Skincare store","Night cream · £26.00"],["#p-jacket","Sold on Vinted · Vintage reseller","Denim jacket · £38.00"],["#p-head","New order · Audio store","Studio headphones · £129.00"],["#p-vase","Sold on Depop · Homeware reseller","Studio vase · £32.00"],["#p-bottle","New order · Skincare store","Glow serum · £32.00"],["#p-watch","Sold on eBay · Watch reseller","Steel diver watch · £185.00"],["#p-pouch","Subscription renewed","Coffee subscription · £18.00"]];
 let i=0;setInterval(()=>{if(document.hidden)return;const d=D[i++%D.length];const t=f.firstElementChild.cloneNode(true);t.querySelector('use').setAttribute('href',d[0]);t.querySelector('b').textContent=d[1];t.querySelector('small').textContent=d[2];t.querySelector('em').textContent='now';
 [...f.children].forEach((c,k)=>{const e=c.querySelector('em');if(e)e.textContent=['1m','3m','6m'][k]||'9m'});t.classList.add('new');f.prepend(t);while(f.children.length>3)f.lastElementChild.remove()},3200)})();
+/* services jump bar: highlight the section in view and keep it visible in the bar */
+(()=>{const j=document.querySelector('.jump');if(!j||!('IntersectionObserver' in window))return;
+const links=[...j.querySelectorAll('a[href^="#"]')],map=new Map();links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)map.set(t,a)});
+const set=a=>{links.forEach(l=>l.classList.toggle('on',l===a));if(a){const w=j.querySelector('.wrap'),r=a.offsetLeft-w.clientWidth/2+a.offsetWidth/2;w.scrollTo({left:r,behavior:'smooth'})}};
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)set(map.get(e.target))})},{rootMargin:'-45% 0px -50% 0px'});map.forEach((a,t)=>io.observe(t))})();

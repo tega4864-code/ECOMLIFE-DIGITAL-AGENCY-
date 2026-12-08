@@ -2155,3 +2155,12 @@ main:has(.art) .art-side :is(h2,h3){color:#fff}
   .h28-por img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
   .h28::after{height:90px}
 }
+
+/* v33: services jump bar, light and tidy, follows the main header */
+.jump{top:76px;background:rgba(250,249,246,.9)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid rgba(0,0,0,.08);box-shadow:0 8px 24px -18px rgba(0,0,0,.35);transition:top .4s cubic-bezier(.2,.7,.1,1)}
+body:has(.nav.hide) .jump{top:0}
+.jump .wrap{gap:4px;padding:10px max(5vw,18px);justify-content:safe center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 36px),transparent 100%)}
+.jump a{font-size:14px;padding:8px 14px;color:#55534d;transition:background-color .2s,color .2s}
+.jump a:hover{background:rgba(0,0,0,.06);color:#0d0d0d}
+.jump a.on{background:#0d0d0d;color:#fff}
+@media (max-width:900px){.jump{top:64px}.jump .wrap{justify-content:flex-start;padding:8px 16px}.jump a{font-size:13.5px;padding:7px 12px}}
