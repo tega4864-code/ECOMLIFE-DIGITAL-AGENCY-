@@ -74,7 +74,7 @@ if(ms){const steps=$$('.ms-step',ms),prog=$('.ms-bar i',ms),lab=$('.ms-lab',ms);
   const valid=()=>[...steps[i].querySelectorAll('input,textarea,select')].every(x=>x.reportValidity());
   $$('.ms-next',ms).forEach(b=>b.addEventListener('click',()=>{if(valid())show(i+1)}));
   $$('.ms-back',ms).forEach(b=>b.addEventListener('click',()=>show(i-1)));
-  ms.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;steps.forEach(s=>s.hidden=true);$('.ms-head',ms).hidden=true;$('.ms-done',ms).hidden=false});show(0)}
+  ms.addEventListener('submit',e=>{e.preventDefault();if(!valid())return;const fd=new FormData(ms),lab={name:'Name',email:'Email',phone:'Phone or WhatsApp',priority:'How soon',stage:'Where they are now',need:'Help needed',rev:'Monthly revenue',url:'Store or listings',msg:'Message'},rows=[];const keys=[...new Set([...fd.keys()])].filter(k=>k!=='privacy');keys.forEach(k=>{const v=fd.getAll(k).map(x=>String(x).trim()).filter(Boolean).join(', ');if(v)rows.push((lab[k]||k)+': '+v)});const who=(fd.get('name')||'').toString().trim();location.href='mailto:brahmiedesigns@gmail.com?subject='+encodeURIComponent('New enquiry'+(who?' from '+who:'')+' (EcomLife website)')+'&body='+encodeURIComponent(rows.join('\n'));steps.forEach(s=>s.hidden=true);$('.ms-head',ms).hidden=true;$('.ms-done',ms).hidden=false});show(0)}
 
 /* lead magnet */
 const lm=$('#lm');if(lm)lm.addEventListener('submit',e=>{e.preventDefault();if(!lm.reportValidity())return;$('#lm-ok').hidden=false});
