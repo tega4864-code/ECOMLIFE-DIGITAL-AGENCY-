@@ -1,12 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.ecomlife.example/about.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-accessories.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-electronics.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-gifts.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-homeware.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-skincare.html</loc></url>
-  <url><loc>https://www.ecomlife.example/case-womenswear.html</loc></url>
   <url><loc>https://www.ecomlife.example/contact.html</loc></url>
   <url><loc>https://www.ecomlife.example/cookies.html</loc></url>
   <url><loc>https://www.ecomlife.example/health-check.html</loc></url>
@@ -18,8 +12,7 @@
   <url><loc>https://www.ecomlife.example/privacy.html</loc></url>
   <url><loc>https://www.ecomlife.example/process.html</loc></url>
   <url><loc>https://www.ecomlife.example/services.html</loc></url>
-  <url><loc>https://www.ecomlife.example/work.html</loc></url>
-<url><loc>https://www.ecomlife.example/case-resale-watches.html</loc></url><url><loc>https://www.ecomlife.example/case-resale-sneakers.html</loc></url><url><loc>https://www.ecomlife.example/case-resale-vintage.html</loc></url><url><loc>https://www.ecomlife.example/insight-reselling-profit.html</loc></url><url><loc>https://www.ecomlife.example/breakdown-cowboy.html</loc></url>
+  <url><loc>https://www.ecomlife.example/work.html</loc></url><url><loc>https://www.ecomlife.example/insight-reselling-profit.html</loc></url><url><loc>https://www.ecomlife.example/breakdown-cowboy.html</loc></url>
 <url><loc>https://www.ecomlife.example/breakdown-seed.html</loc></url>
 <url><loc>https://www.ecomlife.example/breakdown-tuft-and-paw.html</loc></url>
 <url><loc>https://www.ecomlife.example/breakdown-velasca.html</loc></url>
