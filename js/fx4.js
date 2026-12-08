@@ -41,3 +41,8 @@ let i=0;setInterval(()=>{if(document.hidden)return;const d=D[i++%D.length];const
 const links=[...j.querySelectorAll('a[href^="#"]')],map=new Map();links.forEach(a=>{const t=document.querySelector(a.getAttribute('href'));if(t)map.set(t,a)});
 const set=a=>{links.forEach(l=>l.classList.toggle('on',l===a));if(a){const w=j.querySelector('.wrap'),r=a.offsetLeft-w.clientWidth/2+a.offsetWidth/2;w.scrollTo({left:r,behavior:'smooth'})}};
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)set(map.get(e.target))})},{rootMargin:'-45% 0px -50% 0px'});map.forEach((a,t)=>io.observe(t))})();
+/* flowing reveal for sub-headings and lead text */
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+const els=[...document.querySelectorAll('h3,.lead,.kicker,.k8,.h28-sub,.page-hero p')].filter(e=>!e.closest('.ui,.ph,form,nav,footer,.fab,.reveal,.rise,.rv8,.rv,.flow,.splitted,[aria-hidden="true"]')&&!e.matches('.rv,.reveal,.rise'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+els.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&scrollY<5){e.classList.add('flow');e.style.transitionDelay=Math.min(i,4)*90+'ms';requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')))}else{e.classList.add('flow');io.observe(e)}})})();
