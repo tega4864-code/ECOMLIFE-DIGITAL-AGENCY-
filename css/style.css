@@ -2073,3 +2073,4 @@ main:has(.art) .art-side :is(h2,h3){color:#fff}
 @media (max-width:900px){.pj24{grid-template-columns:minmax(0,1fr)}.pj24:nth-child(even) .pj24-media{order:0}.pj24-head{flex-direction:column;align-items:flex-start}}
 @media (max-width:700px){.pc24-g{grid-template-columns:minmax(0,1fr)}.pj24-meta{grid-template-columns:minmax(0,1fr)}.pj24-shot.sub{width:62%}.pc24-img{padding:12px 12px 0}}
 .pc24-img,.pc24-img *{text-decoration:none}
+@media (min-width:901px){.hd-por{width:min(50vw,720px)}}
