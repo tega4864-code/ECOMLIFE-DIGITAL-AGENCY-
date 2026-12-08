@@ -2194,3 +2194,18 @@ html.js-tx :is(h1,h2,h3,.big,.big2,.lead,.kicker,.k8):not(.h28 *):not(.ui *).tx-
 .nums b{display:block;font:800 clamp(44px,5vw,72px)/1 Archivo,Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
 .nums span{display:block;margin-top:12px;color:var(--mut);font-size:15px;line-height:1.45;max-width:18ch}
 @media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.nums>div{padding:22px 16px 18px 0}.nums>div:nth-child(odd){border-left:0;padding-left:0}.nums>div:nth-child(odd)::before{left:0}.nums>div:nth-child(even){padding-left:16px}.nums>div:nth-child(even)::before{left:16px}.nums>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* v37: real contact channels */
+svg.bi{fill:currentColor!important;stroke:none!important}
+.fab-o.wa svg{color:#25d366}.fab-o.tg svg{color:#2aabee}.fab-o.dc svg{color:#5865f2}
+button.fab-o{width:100%;background:none;font:inherit;text-align:left;cursor:pointer}
+.fab-o em,.way-dc em{font-style:normal;opacity:.7}
+.soc a,.soc button{display:inline-grid;place-items:center}
+.soc button{background:none;border:1px solid currentColor;color:inherit;cursor:pointer;font:inherit}
+.soc svg.bi{width:17px;height:17px}
+.soc a,.soc button{border-color:#34342f}
+.soc button{width:44px;height:44px;border-radius:50%}.soc a:hover,.soc button:hover{border-color:var(--o);color:#fff}
+.dc-t{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.dc-t:hover{color:#fff}
+.ways .way-dc{width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}.ways .way-dc:hover{border-color:var(--o)}
+.copied-tip{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #333;padding:10px 16px;border-radius:999px;font:600 14px Inter,sans-serif;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.4)}

@@ -49,3 +49,8 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserv
 const io=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=Math.min(k++,4)*90+'ms';show(e.target);io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -4% 0px'});
 let go=false;const start=()=>{if(go)return;go=true;all.forEach(e=>io.observe(e))};
 const sweep=()=>{if(!go)return;const vh=innerHeight;all.forEach(e=>{if(!e.classList.contains('tx-in')&&e.getBoundingClientRect().top<vh*.96){show(e);io.unobserve(e)}})};let tk=0;addEventListener('scroll',()=>{if(!tk){tk=requestAnimationFrame(()=>{tk=0;sweep()})}},{passive:true});(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);setTimeout(start,1200)})();
+
+/* Discord username: copy on tap */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const v=b.dataset.copy;
+const done=()=>{let t=document.querySelector('.copied-tip');if(!t){t=document.createElement('div');t.className='copied-tip';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent='Discord username "'+v+'" copied';clearTimeout(t._h);t._h=setTimeout(()=>t.remove(),2200)};
+if(navigator.clipboard)navigator.clipboard.writeText(v).then(done,done);else done()});
