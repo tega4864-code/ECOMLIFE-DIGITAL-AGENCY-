@@ -2146,3 +2146,9 @@ main:has(.art) .art-side :is(h2,h3){color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.h26-f{animation:none}.h26-copy>*,.h26-meta,.h26-word svg{transition:none}}
 .nav:has(.links.open){background:#0b0b0b!important}
+@media (min-width:901px) and (max-height:780px){
+  .h26{min-height:max(560px,100svh)}
+  .h26-top{padding-top:clamp(16px,4vh,40px);padding-bottom:16px}
+  .h26-cta{margin-top:18px}
+  .h26-word{margin-top:clamp(10px,1.6vw,22px)}
+}
