@@ -2144,3 +2144,14 @@ main:has(.art) .art-side :is(h2,h3){color:#fff}
   .totop{display:none!important}
   .cband .cb-bg{display:none}
 }
+
+/* v31: seat the founder photo on the hero floor instead of floating mid-globe */
+.h28-por img{-webkit-mask-image:linear-gradient(#000 86%,transparent 100%);mask-image:linear-gradient(#000 86%,transparent 100%)}
+@media (max-width:900px){
+  .h28{display:flex;flex-direction:column}
+  .h28-in{order:1}
+  .h28-check{order:2;align-self:flex-start;margin-top:22px}
+  .h28-por{order:3;align-self:center;margin:18px auto 0;width:min(94vw,520px)}
+  .h28-por img{-webkit-mask-image:linear-gradient(#000 78%,transparent 99%);mask-image:linear-gradient(#000 78%,transparent 99%)}
+  .h28::after{height:90px}
+}
