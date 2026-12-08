@@ -8,7 +8,7 @@ document.body.classList.add('ready');
 const bar=document.createElement('div');bar.className='sprog';document.body.appendChild(bar);
 
 /* split headings into words */
-if(!RM)$$('h1,h2,.big,.big2').forEach(h=>{if(h.closest('.ph,form')||h.matches('.bcard,.bcard *'))return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);let i=0;
+if(false)$$('h1,h2,.big,.big2').forEach(h=>{if(h.closest('.ph,form')||h.matches('.bcard,.bcard *'))return;const w=document.createTreeWalker(h,NodeFilter.SHOW_TEXT);const nodes=[];while(w.nextNode())nodes.push(w.currentNode);let i=0;
   nodes.forEach(t=>{const f=document.createDocumentFragment();t.textContent.split(/(\s+)/).forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}const o=document.createElement('span');o.className='w';const n=document.createElement('span');n.className='wi';n.style.transitionDelay=(i++*40)+'ms';n.textContent=p;o.appendChild(n);f.appendChild(o)});t.replaceWith(f)});h.classList.add('splitted')});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.splitted,.bar70,.lines').forEach(e=>io.observe(e));
